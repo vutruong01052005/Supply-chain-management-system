@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuỗi cung ứng nông nghiệp thông minh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <aside class="hero-panel">
+            <p class="eyebrow">Agriculture Intelligence Platform</p>
+            <h1>Quản lý chuỗi cung ứng nông nghiệp thông minh</h1>
+            <p class="hero-copy">Theo dõi nông hộ, lô thu hoạch, tồn kho, vận chuyển và cảnh báo IoT trong một hệ thống duy nhất.</p>
+            <div class="hero-actions">
+                <button id="seed-button" class="primary-button">Nạp dữ liệu mẫu</button>
+                <button id="refresh-button" class="ghost-button">Làm mới dashboard</button>
+            </div>
+            <div class="trace-box">
+                <label for="trace-batch-id">Truy xuất lô hàng</label>
+                <div class="trace-input-group">
+                    <input id="trace-batch-id" type="text" placeholder="VD: LOT-001">
+                    <button id="trace-button" class="primary-button">Truy xuất</button>
+                </div>
+                <pre id="trace-result">Chưa có dữ liệu truy xuất.</pre>
+            </div>
+        </aside>
+        <main class="content-panel">
+            <section class="stats-grid" id="stats-grid"></section>
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>Cảnh báo cảm biến</h2>
+                    <p>Cảnh báo nhiệt độ và độ ẩm vượt ngưỡng bảo quản.</p>
+                </div>
+                <div id="alerts-list" class="alert-list"></div>
+            </section>
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>Tạo dữ liệu vận hành</h2>
+                    <p>Tạo nhanh bản ghi mới cho các thực thể chính.</p>
+                </div>
+                <div class="form-grid">
+                    <form id="farmer-form" class="data-form">
+                        <h3>Nông hộ</h3>
+                        <input name="farmer_id" placeholder="Mã nông hộ" required>
+                        <input name="name" placeholder="Tên nông hộ" required>
+                        <input name="location" placeholder="Địa điểm" required>
+                        <input name="farm_size_hectare" placeholder="Diện tích (ha)" type="number" step="0.1" required>
+                        <input name="certifications" placeholder="Chứng nhận, cách nhau bởi dấu phẩy">
+                        <button type="submit" class="primary-button">Thêm nông hộ</button>
+                    </form>
+                    <form id="product-form" class="data-form">
+                        <h3>Sản phẩm</h3>
+                        <input name="product_id" placeholder="Mã sản phẩm" required>
+                        <input name="name" placeholder="Tên sản phẩm" required>
+                        <input name="category" placeholder="Danh mục" required>
+                        <input name="temp_min" placeholder="Nhiệt độ min" type="number" step="0.1" required>
+                        <input name="temp_max" placeholder="Nhiệt độ max" type="number" step="0.1" required>
+                        <input name="humidity_min" placeholder="Độ ẩm min" type="number" step="0.1" required>
+                        <input name="humidity_max" placeholder="Độ ẩm max" type="number" step="0.1" required>
+                        <button type="submit" class="primary-button">Thêm sản phẩm</button>
+                    </form>
+                    <form id="warehouse-form" class="data-form">
+                        <h3>Kho</h3>
+                        <input name="warehouse_id" placeholder="Mã kho" required>
+                        <input name="name" placeholder="Tên kho" required>
+                        <input name="location" placeholder="Địa điểm" required>
+                        <input name="capacity_kg" placeholder="Sức chứa (kg)" type="number" step="0.1" required>
+                        <button type="submit" class="primary-button">Thêm kho</button>
+                    </form>
+                    <form id="batch-form" class="data-form">
+                        <h3>Lô hàng</h3>
+                        <input name="batch_id" placeholder="Mã lô hàng" required>
+                        <input name="farmer_id" placeholder="Mã nông hộ" required>
+                        <input name="product_id" placeholder="Mã sản phẩm" required>
+                        <input name="warehouse_id" placeholder="Mã kho" required>
+                        <input name="harvest_date" type="date" required>
+                        <input name="quantity_kg" placeholder="Khối lượng (kg)" type="number" step="0.1" required>
+                        <input name="quality_grade" placeholder="Phân hạng chất lượng" required>
+                        <select name="current_status">
+                            <option value="harvested">harvested</option>
+                            <option value="stored">stored</option>
+                            <option value="in_transit">in_transit</option>
+                            <option value="delivered">delivered</option>
+                        </select>
+                        <button type="submit" class="primary-button">Thêm lô hàng</button>
+                    </form>
+                    <form id="shipment-form" class="data-form">
+                        <h3>Vận chuyển</h3>
+                        <input name="shipment_id" placeholder="Mã đơn" required>
+                        <input name="batch_id" placeholder="Mã lô hàng" required>
+                        <input name="origin" placeholder="Nơi đi" required>
+                        <input name="destination" placeholder="Nơi đến" required>
+                        <input name="vehicle_type" placeholder="Loại xe" required>
+                        <select name="status">
+                            <option value="scheduled">scheduled</option>
+                            <option value="in_transit">in_transit</option>
+                            <option value="delivered">delivered</option>
+                        </select>
+                        <input name="departure_time" type="datetime-local" required>
+                        <input name="expected_arrival_time" type="datetime-local" required>
+                        <button type="submit" class="primary-button">Tạo đơn vận chuyển</button>
+                    </form>
+                </div>
+            </section>
+            <section class="panel two-column-panel">
+                <div>
+                    <div class="panel-heading">
+                        <h2>Lô hàng</h2>
+                        <p>Trạng thái lô hàng từ thu hoạch đến giao nhận.</p>
+                    </div>
+                    <div id="batches-table" class="table-shell"></div>
+                </div>
+                <div>
+                    <div class="panel-heading">
+                        <h2>Đơn vận chuyển</h2>
+                        <p>Cập nhật nhanh đơn đang vận chuyển.</p>
+                    </div>
+                    <form id="shipment-status-form" class="inline-form">
+                        <input name="shipment_id" placeholder="Mã đơn vận chuyển" required>
+                        <select name="status">
+                            <option value="scheduled">scheduled</option>
+                            <option value="in_transit">in_transit</option>
+                            <option value="delivered">delivered</option>
+                            <option value="cancelled">cancelled</option>
+                        </select>
+                        <input name="actual_arrival_time" type="datetime-local">
+                        <button type="submit" class="primary-button">Cập nhật</button>
+                    </form>
+                    <div id="shipments-table" class="table-shell"></div>
+                </div>
+            </section>
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>Danh mục hệ thống</h2>
+                    <p>Nông hộ, sản phẩm và kho lưu trữ.</p>
+                </div>
+                <div class="catalog-grid">
+                    <div id="farmers-table" class="table-shell"></div>
+                    <div id="products-table" class="table-shell"></div>
+                    <div id="warehouses-table" class="table-shell"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

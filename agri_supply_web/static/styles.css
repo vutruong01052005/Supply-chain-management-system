@@ -1,0 +1,78 @@
+﻿:root {
+    --bg: #f5f0e8;
+    --surface: rgba(255, 255, 255, 0.78);
+    --surface-strong: #fffdf8;
+    --text: #20332a;
+    --muted: #65756d;
+    --line: rgba(32, 51, 42, 0.12);
+    --accent: #0f766e;
+    --accent-strong: #115e59;
+    --warning: #b45309;
+    --shadow: 0 24px 60px rgba(28, 48, 39, 0.12);
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: "Be Vietnam Pro", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.22), transparent 30%),
+        radial-gradient(circle at right, rgba(251, 191, 36, 0.16), transparent 22%),
+        linear-gradient(135deg, #f2efe7, #e7f5ee 48%, #f9f6f0);
+    min-height: 100vh;
+}
+.page-shell { display: grid; grid-template-columns: 360px 1fr; gap: 24px; padding: 24px; }
+.hero-panel, .panel {
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+.hero-panel { padding: 28px; position: sticky; top: 24px; height: fit-content; }
+.content-panel { display: grid; gap: 24px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.15em; font-size: 12px; color: var(--accent-strong); font-weight: 700; }
+h1, h2, h3 { margin: 0; }
+h1 { font-size: 38px; line-height: 1.1; margin-top: 10px; }
+.hero-copy, .panel-heading p { color: var(--muted); line-height: 1.7; }
+.hero-actions, .trace-input-group, .inline-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.primary-button, .ghost-button {
+    border: none; border-radius: 999px; padding: 12px 18px; font: inherit; font-weight: 700; cursor: pointer;
+    transition: transform 180ms ease, opacity 180ms ease, background 180ms ease;
+}
+.primary-button { color: white; background: linear-gradient(135deg, var(--accent), var(--accent-strong)); }
+.ghost-button { background: rgba(255, 255, 255, 0.68); color: var(--text); border: 1px solid var(--line); }
+.primary-button:hover, .ghost-button:hover { transform: translateY(-1px); }
+.stats-grid, .catalog-grid, .form-grid { display: grid; gap: 18px; }
+.stats-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.stat-card {
+    padding: 22px; border-radius: 24px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(247, 250, 248, 0.82));
+    border: 1px solid rgba(17, 94, 89, 0.12); min-height: 138px;
+}
+.stat-card .label { color: var(--muted); font-size: 14px; }
+.stat-card .value { margin-top: 12px; font-size: 34px; font-weight: 800; }
+.panel { padding: 24px; }
+.panel-heading { margin-bottom: 18px; }
+.alert-list { display: grid; gap: 12px; }
+.alert-item { border-left: 5px solid var(--warning); background: #fff8ed; padding: 16px 18px; border-radius: 18px; }
+.form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.data-form {
+    display: grid; gap: 10px; padding: 18px; background: var(--surface-strong); border-radius: 22px; border: 1px solid var(--line);
+}
+input, select, textarea {
+    width: 100%; border: 1px solid rgba(32, 51, 42, 0.14); background: white; color: var(--text);
+    padding: 12px 14px; border-radius: 16px; font: inherit;
+}
+.two-column-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.table-shell { overflow: auto; border-radius: 20px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.72); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(32, 51, 42, 0.08); font-size: 14px; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: rgba(241, 247, 243, 0.9); position: sticky; top: 0; }
+.trace-box { margin-top: 28px; padding: 18px; border-radius: 24px; background: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(255, 255, 255, 0.52)); border: 1px solid rgba(15, 118, 110, 0.12); }
+pre { white-space: pre-wrap; font-family: "Be Vietnam Pro", sans-serif; font-size: 13px; line-height: 1.7; }
+.toast { position: fixed; right: 24px; bottom: 24px; padding: 14px 18px; border-radius: 18px; background: #20332a; color: white; box-shadow: var(--shadow); }
+.hidden { display: none; }
+@media (max-width: 1200px) {
+    .page-shell, .two-column-panel, .stats-grid, .form-grid, .catalog-grid { grid-template-columns: 1fr; }
+    .hero-panel { position: static; }
+}
